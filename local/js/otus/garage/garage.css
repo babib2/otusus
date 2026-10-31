@@ -1,0 +1,20 @@
+.otus-garage{padding:20px;background:#fff;color:#333;font:14px/1.5 Arial,sans-serif;border-radius:8px}
+.otus-garage-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px}
+.otus-garage-actions a{color:#2067b0;text-decoration:none}
+.otus-garage-scroll{overflow:auto;max-width:100%}
+.otus-garage-table{border-collapse:collapse;width:100%;text-align:left}
+.otus-garage-table th{color:#697580;background:#f5f7f9;font-size:12px;font-weight:600}
+.otus-garage-table td,.otus-garage-table th{padding:12px;border-bottom:1px solid #e9edf0;vertical-align:top}
+.otus-garage-table td a{color:#2067b0;text-decoration:none}
+.otus-garage-car{cursor:pointer}
+.otus-garage-car:hover,.otus-garage-car:focus{background:#f0f8ff;outline:2px solid #9cc8ee;outline-offset:-2px}
+.otus-garage-status:empty{display:none}
+.otus-garage-status{color:#687684}
+.otus-garage-modal{max-height:65vh;overflow:auto;padding:4px}
+.otus-garage-parts{margin:0;padding-left:17px;min-width:160px}
+.otus-garage-form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.otus-garage-form label{display:flex;flex-direction:column;gap:5px}
+.otus-garage-form input{box-sizing:border-box;border:1px solid #c6cdd3;border-radius:4px;padding:9px;width:100%;font:inherit}
+.otus-garage-form .otus-garage-status{grid-column:1/-1}
+.otus-garage-form .ui-btn{justify-self:start}
+@media(max-width:600px){.otus-garage{padding:12px}.otus-garage-form{grid-template-columns:1fr}.otus-garage-table td,.otus-garage-table th{padding:8px}}
