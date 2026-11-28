@@ -7,6 +7,9 @@
     window.otus18BookingLoaded = true;
 
     function openBooking(button) {
+        if (BX.PopupWindowManager.isPopupExists('otus18-booking-popup')) {
+            return;
+        }
         var form = document.createElement('form');
         form.className = 'otus18-form';
 
@@ -32,8 +35,12 @@
 
         var patient = addInput('ФИО пациента', 'text', 'patient');
         patient.maxLength = 200;
-        var time = addInput('Время записи (' + button.dataset.timezone + ')', 'datetime-local', 'time');
-        time.step = '60';
+        var time = addInput('Время записи (' + button.dataset.timezone + ')', 'text', 'time');
+        time.placeholder = BX.message('FORMAT_DATETIME');
+        time.autocomplete = 'off';
+        time.addEventListener('click', function () {
+            BX.calendar({node: time, field: time, bTime: true, bHideTime: false});
+        });
 
         var error = document.createElement('div');
         error.className = 'ui-alert ui-alert-danger';
@@ -43,14 +50,22 @@
 
         var submit = document.createElement('button');
         submit.type = 'submit';
-        submit.className = 'ui-btn ui-btn-primary';
-        submit.textContent = 'Забронировать';
-        form.appendChild(submit);
+        submit.className = 'ui-btn ui-btn-success';
+        submit.textContent = 'Записать';
+        var actions = document.createElement('div');
+        actions.className = 'otus18-actions';
+        actions.appendChild(submit);
+        var cancel = document.createElement('button');
+        cancel.type = 'button';
+        cancel.className = 'ui-btn ui-btn-primary';
+        cancel.textContent = 'Закрыть';
+        actions.appendChild(cancel);
+        form.appendChild(actions);
 
         var popup = BX.PopupWindowManager.create('otus18-booking-popup', null, {
-            titleBar: 'Запись на процедуру',
+            titleBar: 'Записать клиента',
             content: form,
-            width: Math.min(480, window.innerWidth - 32),
+            width: Math.min(420, window.innerWidth - 32),
             closeIcon: true,
             closeByEsc: true,
             overlay: true,
@@ -60,6 +75,10 @@
                     this.destroy();
                 }
             }
+        });
+
+        cancel.addEventListener('click', function () {
+            popup.close();
         });
 
         form.addEventListener('submit', function (event) {
@@ -109,10 +128,12 @@
 
     BX.ready(function () {
         document.addEventListener('click', function (event) {
-            var button = event.target.closest('.otus18-procedure');
+            var button = event.target instanceof Element ? event.target.closest('.otus18-procedure') : null;
             if (button) {
+                event.preventDefault();
+                event.stopPropagation();
                 openBooking(button);
             }
-        });
+        }, true);
     });
 }());

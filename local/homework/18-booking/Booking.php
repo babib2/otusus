@@ -10,7 +10,7 @@ use RuntimeException;
 
 final class Booking
 {
-    public const TYPE = 'otus_booking18';
+    public const TYPE = 'lists';
     public const PATH = '/local/homework/18-booking';
     public const CODES = [
         'doctors' => 'otus18_doctors',
@@ -53,10 +53,13 @@ final class Booking
             throw new InvalidArgumentException('Заполните ФИО пациента, выберите врача и процедуру. ФИО — до 200 символов.');
         }
 
-        $date = DateTimeImmutable::createFromFormat('!Y-m-d\TH:i', $time);
-        if (!$date || $date->format('Y-m-d\TH:i') !== $time) {
+        $format = \Bitrix\Main\Type\DateTime::convertFormatToPhp(FORMAT_DATETIME);
+        $date = DateTimeImmutable::createFromFormat('!' . $format, $time);
+        if (!$date || $date->format($format) !== $time) {
             throw new InvalidArgumentException('Укажите корректную дату и время записи.');
         }
+        // Записи учитываются с точностью до минуты, независимо от введённых секунд.
+        $date = $date->setTime((int)$date->format('H'), (int)$date->format('i'), 0);
         if ($date <= new DateTimeImmutable()) {
             throw new InvalidArgumentException('Время записи должно быть в будущем.');
         }
@@ -93,7 +96,7 @@ final class Booking
             $element = new \CIBlockElement();
             $id = $element->Add([
                 'IBLOCK_ID' => $ids['bookings'],
-                'NAME' => $patient . ' — ' . $date->format('d.m.Y H:i'),
+                'NAME' => $patient,
                 'ACTIVE' => 'Y',
                 'PROPERTY_VALUES' => [
                     'PATIENT' => $patient,
