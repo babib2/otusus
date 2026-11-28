@@ -1,0 +1,18 @@
+.hw09 {
+	max-width: 1440px;
+	margin: 32px auto;
+	padding: 24px;
+	color: #202b3a;
+	background: #fff;
+	font: 16px/1.5 system-ui, sans-serif;
+}
+.hw09 h1 { font-size: 28px; line-height: 1.25; }
+.hw09 a { color: #1457ad; }
+.hw09-table { overflow-x: auto; margin: 24px 0; }
+.hw09 table { width: 100%; border-collapse: collapse; }
+.hw09 caption { text-align: left; margin-bottom: 12px; }
+.hw09 th, .hw09 td { padding: 12px; border: 1px solid #d4dce6; text-align: left; }
+.hw09 th { background: #eef3f9; }
+.hw09 tbody tr:nth-child(even) { background: #f8fafc; }
+.hw09 nav { display: flex; flex-wrap: wrap; gap: 20px; }
+.hw09-error { padding: 16px; color: #962727; background: #fff0f0; }
