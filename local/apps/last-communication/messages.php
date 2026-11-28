@@ -5,11 +5,11 @@ declare(strict_types=1);
 namespace Otus\LastCommunication;
 
 /**
- * Возвращает языковую фразу автономного REST-приложения без загрузки ядра в обработчике.
+ * Возвращает языковую фразу без загрузки ядра Битрикс в обработчике событий.
  *
  * @param string $code Код фразы из lang/ru/messages.php.
- * @param array $replacements Подстановки в тексте.
- * @return string
+ * @param array<string, string> $replacements Значения для подстановки в текст фразы.
+ * @return string Языковая фраза с выполненными подстановками.
  */
 function message(string $code, array $replacements = []): string
 {

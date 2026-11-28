@@ -10,29 +10,30 @@ use RuntimeException;
 
 require_once __DIR__ . '/messages.php';
 
-/** Установка поля и обработка создания дела исключительно через REST. */
+/** Устанавливает поле контакта и обрабатывает создание дела через REST. */
 final class Application
 {
 	public const FIELD_NAME = 'UF_CRM_LAST_COMMUNICATION';
 	public const EVENT_NAME = 'ONCRMACTIVITYADD';
 
 	/**
-	 * Принимает функцию REST-вызова, чтобы проверять обработчик без работающего портала.
+	 * Принимает функцию REST-вызова, отделяя логику приложения от HTTP-транспорта.
 	 *
-	 * @param Closure $call Функция с аргументами method и parameters.
+	 * @param Closure $call Функция, принимающая имя REST-метода и его параметры.
 	 */
 	public function __construct(private Closure $call)
 	{
 	}
 
 	/**
-	 * Создаёт поле, настраивает формы и подписку; допускает повторный запуск.
+	 * Создаёт поле, настраивает формы контакта и подписывается на создание дел.
+	 * При повторном запуске использует существующие поле и подписку.
 	 *
-	 * @param string $handlerUrl Публичный URL обработчика.
-	 * @param int $userId Администратор, от имени которого выполняются события.
-	 * @param array $defaultLayout Штатная форма для ещё не настроенных карточек.
+	 * @param string $handlerUrl Публичный URL обработчика событий.
+	 * @param int $userId Администратор, с правами которого обрабатываются события.
+	 * @param array $defaultLayout Штатная форма CRM для карточек без сохранённых настроек.
 	 * @return void
-	 * @throws RuntimeException Если существующее поле несовместимо.
+	 * @throws RuntimeException При несовместимом поле, пустой форме или ошибке REST-вызова.
 	 */
 	public function install(string $handlerUrl, int $userId, array $defaultLayout): void
 	{
@@ -96,10 +97,10 @@ final class Application
 	}
 
 	/**
-	 * Переносит поле в начало первого раздела, сохраняя остальные поля и их настройки.
+	 * Переносит поле в начало первого раздела, сохраняя настройки остальных полей.
 	 *
-	 * @param array $layout Список разделов из REST или штатной конфигурации CRM.
-	 * @return array
+	 * @param array $layout Разделы из ответа REST или штатной конфигурации CRM.
+	 * @return array Разделы формы, в которых дата коммуникации отображается первой.
 	 * @throws RuntimeException При отсутствии исходной формы.
 	 */
 	public static function placeFieldFirst(array $layout): array
@@ -122,10 +123,11 @@ final class Application
 	}
 
 	/**
-	 * Обновляет все контакты, непосредственно связанные с новым делом.
+	 * Обновляет дату коммуникации у всех контактов, явно связанных с новым делом.
 	 *
-	 * @param int $activityId Идентификатор из data[FIELDS][ID] события.
-	 * @return array Идентификаторы обновлённых контактов.
+	 * @param int $activityId Идентификатор дела из параметра data[FIELDS][ID] события.
+	 * @return int[] Идентификаторы обновлённых контактов.
+	 * @throws RuntimeException При ошибке REST-вызова.
 	 */
 	public function onActivityAdd(int $activityId): array
 	{

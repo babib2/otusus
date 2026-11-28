@@ -8,26 +8,26 @@ use RuntimeException;
 
 require_once __DIR__ . '/messages.php';
 
-/** Минимальный клиент REST с OAuth-токеном текущего запроса. */
+/** Минимальный REST-клиент с OAuth-токеном текущего запроса. */
 final class RestClient
 {
 	/**
-	 * Сохраняет доверенный адрес портала и токен, выданный приложению.
+	 * Сохраняет доверенный адрес портала и токен доступа, выданный приложению.
 	 *
-	 * @param string $portalUrl Адрес из серверных настроек, не из входящего события.
-	 * @param string $accessToken Токен установки или конкретного события.
+	 * @param string $portalUrl Адрес из серверных настроек, а не из входящего события.
+	 * @param string $accessToken Токен доступа, полученный при установке или доставке события.
 	 */
 	public function __construct(private string $portalUrl, private string $accessToken)
 	{
 	}
 
 	/**
-	 * Вызывает REST-метод; ошибки не маскируются успешным результатом.
+	 * Вызывает REST-метод и сообщает об ошибках транспорта, формата ответа и API через исключения.
 	 *
-	 * @param string $method Имя метода.
+	 * @param string $method Имя REST-метода.
 	 * @param array $parameters Параметры метода.
-	 * @return mixed Поле result ответа Bitrix24.
-	 * @throws RuntimeException При ошибке транспорта, формата или REST.
+	 * @return mixed Значение result из ответа Битрикс24.
+	 * @throws RuntimeException При ошибке запроса, неверном формате ответа или ошибке REST.
 	 */
 	public function call(string $method, array $parameters = []): mixed
 	{
