@@ -2,6 +2,6 @@
 
 // Адреса одной и той же коробочной установки. Для учебного сервера укажите его HTTPS-домен.
 return [
-	'portal_url' => 'http://otus2.local',
-	'app_url' => 'https://otus2.local/local/apps/last-communication',
+	'portal_url' => 'https://cw219931.tw1.ru',
+	'app_url' => 'https://cw219931.tw1.ru/local/apps/last-communication',
 ];
