@@ -30,5 +30,5 @@ $APPLICATION->IncludeComponent('bitrix:main.ui.grid', '', [
 	'SHOW_ACTION_PANEL' => false,
 	'SHOW_SELECTED_COUNTER' => false,
 	'SHOW_ROW_ACTIONS_MENU' => false,
-	'STUB' => ['title' => Loc::getMessage('OTUS_CRMRECORDS_EMPTY')],
+	'STUB' => empty($arResult['ROWS']) ? ['title' => Loc::getMessage('OTUS_CRMRECORDS_EMPTY')] : null,
 ], $component, ['HIDE_ICONS' => 'Y']);
