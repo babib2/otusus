@@ -1,0 +1,6 @@
+.otus18-form { display: grid; gap: 16px; }
+.otus18-form p { margin: 0; }
+.otus18-form label { display: grid; gap: 6px; }
+.otus18-form [hidden] { display: none; }
+.otus18-actions { display: flex; justify-content: center; gap: 10px; }
+.otus18-actions .ui-btn { margin: 0; }
